@@ -1,8 +1,8 @@
 ---
-## Use existing
-#Do not erase files, reuse them with same content
-pam_reuse_existing: true
 pam_backup: true
+
+## Use existing: Do not erase files, reuse them with same content
+pam_reuse_existing: true
 
 pam_hardening:
   common-auth: []
@@ -62,3 +62,17 @@ pam_hardening:
   #      module: "pam_pwhistory.so"
   #      args: ["remember=5", "use_authtok"]
   #      position: "after:pam_unix.so"
+  #
+
+## Replace all content
+pam_common_account: []
+pam_common_auth: []
+pam_common_password: []
+
+## Exemple
+# pam_common_auth:
+#   - "auth required pam_faillock.so preauth silent deny=5 unlock_time=900"
+#   - "auth [default=die] pam_faillock.so authfail deny=5 unlock_time=900"
+#
+# pam_common_password:
+#   - "password requisite pam_pwquality.so minlen=14 dcredit=-1 ucredit=-1 ocredit=-1"

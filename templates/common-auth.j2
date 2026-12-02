@@ -1,13 +1,12 @@
 {{ ansible_managed | comment }}
 
-{% if (pam_manage_faillock | bool) %}
-auth required pam_faillock.so preauth
-auth [success=1 default=ignore] pam_unix.so
-auth [default=die] pam_faillock.so authfail
-auth sufficient pam_faillock.so authsucc
-{% else %}
-auth [success=1 default=ignore] pam_unix.so
+{% for line in pam_base_auth %}
+{{ line }}
+{% endfor %}
+{% if pam_common_auth %}
+
+# --- Hardening additionnel ---
+{% for line in pam_common_auth %}
+{{ line }}
+{% endfor %}
 {% endif %}
-auth requisite pam_deny.so
-auth required pam_permit.so
-auth optional pam_cap.so
