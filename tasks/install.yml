@@ -1,0 +1,21 @@
+---
+# tasks/main.yml, avant include_tasks: deploy.yml
+- name: Install PAM hardening packages
+  ansible.builtin.package:
+    name: "{{ pam_hardening_packages }}"
+    state: present
+  tags: always
+
+- name: Parse existing PAM files
+  ansible.builtin.include_tasks: parse.yml
+  loop: "{{ pam_services }}"
+  loop_control:
+    loop_var: pam_service
+
+- name: Merge existing entries with hardening
+  ansible.builtin.include_tasks: merge.yml
+  tags: always
+
+- name: Deploy PAM files
+  ansible.builtin.include_tasks: deploy.yml
+  tags: always

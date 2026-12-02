@@ -1,0 +1,4 @@
+---
+pam_hardening_packages:
+  - libpam-modules      # fournit pam_faillock, pam_faildelay (souvent déjà présent)
+  - libpam-pwquality     # fournit pam_pwquality

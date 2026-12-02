@@ -1,0 +1,4 @@
+pam_services:
+  - common-account
+  - common-auth
+  - common-password
