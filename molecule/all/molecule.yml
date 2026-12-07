@@ -79,6 +79,96 @@ platforms:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
     groups:
       - python3
+  - name: system-pam-rocky10
+    image: lotusnoir/ansible_molecule_test_images:rocky10
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-rocky8
+    image: lotusnoir/ansible_molecule_test_images:rocky8
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-rocky9
+    image: lotusnoir/ansible_molecule_test_images:rocky9
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-oraclelinux10
+    image: lotusnoir/ansible_molecule_test_images:oraclelinux10
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-oraclelinux8
+    image: lotusnoir/ansible_molecule_test_images:oraclelinux8
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-oraclelinux9
+    image: lotusnoir/ansible_molecule_test_images:oraclelinux9
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-redhat10
+    image: lotusnoir/ansible_molecule_test_images:redhat10
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-redhat8
+    image: lotusnoir/ansible_molecule_test_images:redhat8
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
+  - name: system-pam-redhat9
+    image: lotusnoir/ansible_molecule_test_images:redhat9
+    pull: false
+    pre_build_image: true
+    cgroupns_mode: host
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    groups:
+      - python3
 
 provisioner:
   name: ansible
