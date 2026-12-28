@@ -51,10 +51,12 @@
   when: pam_reuse_existing
 
 ### Chemin B : remplacement total maîtrisé (générique, basé sur pam_services)
-- name: "Fail early if the stack cannot authenticate anybody (safety guard, replace mode)"
+- name: "Fail early if the stack authenticates nobody or anybody (safety guard, replace mode)"
   ansible.builtin.assert:
-    that: __pam_lines | select('search', 'pam_(unix|sss)[.]so') | list | length > 0
-    fail_msg: "{{ item }} : ni pam_unix.so ni pam_sss.so, écrire ce fichier romprait l'authentification."
+    that:
+      - __pam_lines | select('search', 'pam_(unix|sss)[.]so') | list | length > 0
+      - not (__pam_lines | join('\n') | parse_pam | pam_accepts_wrong_password)
+    fail_msg: "{{ item }} : ni pam_unix.so ni pam_sss.so, ou un mauvais mot de passe serait accepté."
   vars:
     __pam_name: "{{ item | replace('-', '_') }}"
     __pam_lines: "{{ lookup('vars', 'pam_' ~ __pam_name, default=[]) or lookup('vars', 'pam_base_' ~ __pam_name, default=[]) }}"

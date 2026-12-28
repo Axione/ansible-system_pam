@@ -16,6 +16,7 @@ pam_hardening:
   common-auth: []
   common-account: []
   common-password: []
+  # common-session is only managed when it is defined here (or in pam_common_session)
   # Exemple :
   # pam_hardening:
   #  common-auth:
@@ -71,12 +72,20 @@ pam_hardening:
   #      args: ["remember=5", "use_authtok"]
   #      position: "after:pam_unix.so"
   #
+  #  common-session:
+  #    # Crée le home à la première connexion (RedHat : pam_oddjob_mkhomedir.so dans system-auth et password-auth)
+  #    - type: session
+  #      control: "optional"
+  #      module: "pam_mkhomedir.so"
+  #      position: bottom
+  #
 
 ## Replace all content (pam_reuse_existing: false only). Give the complete stack.
 # RedHat: pam_system_auth and pam_password_auth
 pam_common_account: []
 pam_common_auth: []
 pam_common_password: []
+pam_common_session: []
 
 ## Exemple
 # pam_common_auth:

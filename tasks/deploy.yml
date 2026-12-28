@@ -18,6 +18,15 @@
   loop_control:
     label: "{{ item }}"
 
+# Example: "sufficient pam_faillock.so authsucc" before pam_deny.so succeeds for any account which is not locked
+- name: "Fail early if the stack accepts a wrong password (safety guard)"
+  ansible.builtin.assert:
+    that: not (pam_final_entries[item] | pam_accepts_wrong_password)
+    fail_msg: "Pile PAM '{{ item }}' dangereuse : un mauvais mot de passe serait accepté. Vérifier l'ordre et le control des entrées de pam_hardening."
+  loop: "{{ pam_services }}"
+  loop_control:
+    label: "{{ item }}"
+
 - name: Deploy PAM files
   ansible.builtin.template:
     src: pam_service.j2

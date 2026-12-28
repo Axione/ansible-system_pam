@@ -3,10 +3,10 @@ pam_hardening_packages:
   - libpam-modules      # fournit pam_faillock, pam_faildelay (souvent déjà présent)
   - libpam-pwquality     # fournit pam_pwquality
 
-pam_services:
-  - common-account
-  - common-auth
-  - common-password
+# common-session only on request: it is then no longer updated by pam-auth-update
+pam_services: >-
+  {{ ['common-account', 'common-auth', 'common-password']
+     + (['common-session'] if 'common-session' in pam_hardening or pam_common_session | length > 0 else []) }}
 
 # when erase, start with base
 pam_base_common_account:
@@ -21,3 +21,9 @@ pam_base_common_password:
   - "password [success=1 default=ignore] pam_unix.so obscure sha512"
   - "password requisite pam_deny.so"
   - "password required pam_permit.so"
+
+pam_base_common_session:
+  - "session required pam_permit.so"
+  - "session optional pam_umask.so"
+  - "session required pam_unix.so"
+  - "session optional pam_systemd.so"

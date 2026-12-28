@@ -15,6 +15,8 @@
 
 Install and configures pam
 
+Adds entries to the PAM stacks (`common-*` on the Debian family, `system-auth` and `password-auth` on the RedHat family) and configures `pam_faillock`. The existing entries are kept, or the whole files are replaced with `pam_reuse_existing: false`. On the RedHat family, the files are no longer managed by authselect.
+
 ## Requirements
 
 none
@@ -55,6 +57,27 @@ Mean time spent in the role during its CI tests, in a container. The second run 
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
+
+### General
+
+| Variable | Default | Description |
+|----------|---------|--------------|
+| `pam_hardening` | no entry | Entries to add, by file: `type`, `control`, `module`, `args` and `position` (`top`, `bottom` or `after:<module>`). `common-session` is only managed when it is defined here. |
+| `pam_reuse_existing` | `true` | Merge with the existing files. When false, they are replaced by `pam_<service>`, or by the default stack of the role. |
+| `pam_common_account, pam_common_auth, pam_common_password, pam_common_session` | `[]` | Debian family, `pam_reuse_existing: false` only: complete stack of each file. |
+| `pam_overwrite_faillock` | `true` | Write `/etc/security/faillock.conf`. |
+| `pam_faillock_deny, pam_faillock_fail_interval, pam_faillock_unlock_time` | `3`, `900`, `900` | Failures before the lock, and delays in seconds. |
+| `pam_faillock_even_deny_root` | `true` | Lock root too. |
+| `pam_backup` | `true` | Keep a backup of each changed file in `/etc/pam.d`. |
+
+### Notes
+
+> The role stops before writing a stack which would accept a wrong password. Typical mistake: `sufficient pam_faillock.so authsucc` before `pam_deny.so`, which succeeds for any account that is not locked. Put it at the `bottom`, as `required`.
+>
+> An entry removed from `pam_hardening` stays in the file: only entries of the same type and module are replaced.
+>
+> Create the home directory at first login: `pam_mkhomedir.so` in `common-session` (Debian family), `pam_oddjob_mkhomedir.so` in `system-auth` and `password-auth` (RedHat family, needs oddjobd).
+>
 
 ## Examples
 

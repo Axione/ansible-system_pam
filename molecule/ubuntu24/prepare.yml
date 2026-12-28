@@ -31,3 +31,15 @@
       ansible.builtin.user:
         name: pamtestuser
         password: "{{ 'Molecule-1234' | password_hash('sha512', 'moleculesalt') }}"
+
+    # In a container, su cannot read a file with the mode 0000 of the RedHat family: it refuses any password
+    - name: Make shadow readable by su in the container
+      ansible.builtin.file:
+        path: /etc/shadow
+        mode: '0600'
+      when: ansible_facts.os_family == 'RedHat'
+
+    - name: Create a user without home
+      ansible.builtin.user:
+        name: pamnohome
+        create_home: false

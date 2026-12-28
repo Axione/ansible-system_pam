@@ -25,6 +25,24 @@
       changed_when: false
       when: ansible_facts.os_family == 'RedHat'
 
+    # su asks no password to root: it is run by another user
+    - name: Check a wrong password is refused and the right one accepted
+      ansible.builtin.shell: |
+        set -eo pipefail
+        try() { echo "$1" | runuser -u nobody -- su pamtestuser -s /bin/sh -c true; }
+        if try Wrong-1234; then echo "wrong password accepted"; exit 1; fi
+        try Molecule-1234
+      args:
+        executable: /bin/bash
+      changed_when: false
+
+    - name: Check the home directory is created
+      ansible.builtin.shell: |
+        su - pamnohome -c true
+        test -d /home/pamnohome
+      changed_when: false
+      when: ansible_facts.os_family == 'Debian'
+
     - name: Check a session can still be opened
       ansible.builtin.command: 'su - pamtestuser -c true'
       changed_when: false

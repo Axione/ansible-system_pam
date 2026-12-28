@@ -25,6 +25,30 @@
               args:
                 - delay=2000000
               position: top
+            - type: auth
+              control: required
+              module: pam_faillock.so
+              args:
+                - preauth
+                - silent
+              position: top
+            - type: auth
+              control: '[default=die]'
+              module: pam_faillock.so
+              args:
+                - authfail
+              position: after:pam_unix.so
+            - type: auth
+              control: required
+              module: pam_faillock.so
+              args:
+                - authsucc
+              position: bottom
+          common-session:
+            - type: session
+              control: optional
+              module: pam_mkhomedir.so
+              position: bottom
           system-auth:
             - type: auth
               control: optional
